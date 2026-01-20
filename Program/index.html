@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Programa Hoş Geldiniz</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 20px; }
+    img { max-width: 100%; border-radius: 10px; }
+    button { margin: 5px; padding: 10px 15px; }
+  </style>
+</head>
+<body>
+
+<h1>Programa Hoş Geldiniz</h1>
+
+<img src="afis.jpg">
+
+<h3 id="isim"></h3>
+<p id="yer"></p>
+
+<button onclick="location.href='genel.html'">Genel Bilgiler</button>
+<button onclick="location.href='akis.html'">Program Akışı</button>
+<button onclick="location.href='konum.html'">Konum</button>
+<button onclick="location.href='geri-bildirim.html'">Görüş & Öneri</button>
+<button onclick="location.href='menu.html'">Yemek Menüsü</button>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const k = params.get("k");
+
+const davetliler = {
+  "ahmet01": { ad: "Ahmet Yılmaz", yer: "İstanbul" },
+  "ayse02": { ad: "Ayşe Kara", yer: "Ankara" }
+};
+
+if (davetliler[k]) {
+  document.getElementById("isim").innerText = "Davetli: " + davetliler[k].ad;
+  document.getElementById("yer").innerText = "Katılım Yeri: " + davetliler[k].yer;
+}
+</script>
+
+</body>
+</html>
